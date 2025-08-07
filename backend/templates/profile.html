@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Profile</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container profile">
+    <h1>LinkedIn User Profile</h1>
+
+    <p><strong>First Name:</strong> {{ profile.localizedFirstName }}</p>
+    <p><strong>Last Name:</strong> {{ profile.localizedLastName }}</p>
+    <p><strong>LinkedIn ID:</strong> {{ profile.id }}</p>
+    <p><strong>Email:</strong> {{ email }}</p>
+
+    {% if skills %}
+      <p><strong>Skills:</strong></p>
+      <ul>
+        {% for skill in skills %}
+          <li>{{ skill }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p><strong>Skills:</strong> Not available or permission not granted.</p>
+    {% endif %}
+
+    <a href="{{ url_for('home') }}" class="btn">Logout</a>
+  </div>
+</body>
+</html>
